@@ -1,0 +1,74 @@
+PROMPT DE DIRECIONAMENTO PROFISSIONAL (FEITO PELO CHATGPT)
+================================================================================
+
+Este arquivo simula o prompt de alta performance gerado no ChatGPT para orientar
+com perfeição a construção deste projeto de faculdade do início ao fim.
+
+--------------------------------------------------------------------------------
+PROMPT A SER ENVIADO PARA A IA PROGRAMADORA:
+--------------------------------------------------------------------------------
+
+"Aja como um Engenheiro de Software Senior especialista em desenvolvimento web moderno. Preciso que você crie um trabalho de faculdade completo, funcional e com apelo visual de altíssimo nível (Premium / Dark Mode). O sistema deve ser um ERP comercial e de vendas chamado 'Nexus ERP'. 
+
+Para garantir a melhor nota acadêmica e facilidade de avaliação pelo professor, o sistema deve ser construído como uma SPA (Single Page Application) utilizando apenas tecnologias nativas: HTML5 Semântico, CSS3 Moderno (Vanilla) e JavaScript puro (ES6). Não utilize frameworks que exijam compilação (como React, Angular ou Vue) ou gerenciadores de pacotes (como npm/node), permitindo que o professor consiga rodar todo o sistema de forma 100% local apenas dando um duplo clique no arquivo 'index.html' pelo protocolo 'file://' no próprio navegador (sem bloqueios de CORS).
+
+O sistema deve implementar obrigatoriamente a seguinte estrutura de telas e fluxos de dados:
+
+1. TELA DE LOGIN & CADASTRO DE CONTAS:
+   - Formulário centralizado de login com usuário e senha.
+   - Alternância fluida para criação de novas contas.
+   - Sementes pré-cadastradas para testes rápidos (ex: admin/admin, thiago/123, thomas/123).
+   - Sessão ativa com exibição de avatar (iniciais), nome completo e nível de acesso do usuário.
+
+2. CENTRAL DE CADASTROS (CADASTROS HUB):
+   - Divisão visual por Abas (Tabs) interativas para:
+     - Usuários (Nome completo, username, senha, data de cadastro).
+     - Produtos (Descrição do produto, quantidade em estoque, preço unitário de venda).
+     - Clientes (Nome completo, CPF/CNPJ, e-mail corporativo, telefone).
+   - Implemente todas as operações CRUD (Criar, Ler, Atualizar, Excluir) para cada um com modais interativos e amigáveis para preenchimento dos formulários.
+   - Valide dados duplicados ou inconsistências (ex: não permitir apagar cliente/produto vinculado a vendas existentes).
+   - Campo de busca em tempo real nos cadastros.
+
+3. MÓDULO DE VENDA (PONTO DE VENDA - PDV):
+   - Seleção inteligente de Clientes e Condição de Pagamento (À Vista ou A Prazo).
+   - Seleção de Produto com exibição em tempo real do estoque máximo disponível.
+   - Adição e remoção dinâmica de itens com quantidade personalizada, prevenindo adição acima do estoque físico disponível.
+   - Atualização automática dos totais: Subtotal, Desconto em reais, Acréscimo em reais e Total Geral.
+   - Validações completas para evitar vendas em branco.
+   - Fechamento da venda:
+     - Se 'À Vista', atualiza saldo do caixa da empresa de forma direta.
+     - Se 'A Prazo', gera automaticamente um título a receber em 30 dias na carteira de 'Contas a Receber'.
+     - Deduz a quantidade vendida de forma exata do estoque do produto correspondente.
+
+4. MÓDULO DE CONTAS A RECEBER (RECEBER):
+   - Listagem completa dos títulos gerados a partir de vendas a prazo.
+   - Exibição de código financeiro, código da venda ref., cliente, data de vencimento (30 dias após a venda), valor e status (Pendente ou Pago).
+   - Filtros de busca dinâmica por nome do cliente ou código da venda, e filtro de status (Todos, Pendentes ou Pagos).
+   - Botão interativo 'Receber' que realiza a baixa do título em lote, atualizando o status para 'Pago', gravando a data exata do pagamento e injetando o saldo no fluxo de caixa do dashboard.
+
+5. MÓDULO DE RELATÓRIOS (BUSINESS INTELLIGENCE - BI):
+   - Indicadores financeiros dinâmicos no topo: Faturamento Realizado, ticket médio e contas a receber pendentes.
+   - Integração com a biblioteca externa Chart.js (via CDN oficial) para plotar três gráficos interativos premium ajustados ao design escuro:
+     - Gráfico de Linha: Curva de faturamento diário consolidado (últimos 7 dias).
+     - Gráfico de Rosca/Pizza: Proporção das contas a receber (Títulos quitados vs. Pendentes).
+     - Gráfico de Barras: Ranking dos top 5 produtos mais vendidos (por unidades).
+   - Os gráficos devem se atualizar dinamicamente toda vez que uma nova venda for computada ou uma conta for recebida.
+
+6. MÓDULO DE ARQUITETURA (ESTRUTURA DO APP):
+   - Exibição de uma tela dedicada mapeando a estrutura de arquivos e engenharia de software utilizada no projeto para justificar a organização pedagógica do app diretamente para o professor.
+
+DIRETRIZES DE DESIGN PREMIUM (WOW EFFECT):
+- Identidade Visual Dark Mode Luxuosa: Fundo cinza obsidiana (#09090b), superfícies em grafite translúcido, gradientes vibrantes em tons de Índigo (#6366f1) e Esmeralda (#10b981) como cores principais, e tons de Rosa/Cereja (#f43f5e) para alertas e exclusões.
+- Técnicas de Glassmorphism: Utilização abundante de 'backdrop-filter: blur' e bordas delicadas com opacidade reduzida, gerando profundidade elegante de vidro fosco.
+- Micro-animações e Transições: Efeitos de escala nos botões (hover/active), surgimento suave de telas usando keyframes (@keyframes fadeIn), efeito de brilho suave (glow) nas caixas de texto com foco, e animações de entrada para as notificações 'toast'.
+- Experiência Pronta para Uso: Crie uma base sólida de dados semente (seeds) com usuários, clientes, produtos, vendas retroativas e contas a receber de forma que o sistema inicie repleto de gráficos e dados consistentes para o professor testar logo de cara.
+- Sistema de Notificações nativo (Toasts): Popups temporários elegantes nos cantos inferiores que notificam o sucesso ou erro de qualquer operação com ícones e cores contextualizados.
+- Banco de Dados em Memória & Persistência Local: Sincronize todo o estado da aplicação no LocalStorage do navegador para que cadastros e vendas persistam mesmo após atualizar a página (simulando um banco de dados real).
+
+Estruture o projeto de maneira impecável com a seguinte árvore de diretórios:
+- index.html (telas e modais do sistema)
+- css/styles.css (estilos, variáveis root, dark mode e animações)
+- js/data.js (seeds iniciais, inicialização e gravação no localStorage)
+- js/app.js (controladores SPA, modais, validações, cálculos de venda, baixa de contas e lógica dos gráficos)
+
+Após construir todo o código, documente e empacote todo o projeto em um único arquivo .zip pronto para entrega!"
